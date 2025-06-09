@@ -4,42 +4,41 @@ Este workflow automatiza o processo de build, push e release da aplicação no r
 
 1.1. Estrutura do Workflow
 
-Checkout do Repositório
+1. Checkout do Repositório
+   Clona o repositório para a máquina virtual do GitHub Actions.
 
-Clona o repositório para a máquina virtual do GitHub Actions.
-Configuração do Docker Buildx
+2. Configuração do Docker Buildx
+   Permite a construção de imagens multi-plataforma.
 
-Permite a construção de imagens multi-plataforma.
-Instalação do Docker Compose
+3. Instalação do Docker Compose
+   Atualiza o apt-get e instala o Docker Compose.
 
-Atualiza o apt-get e instala o Docker Compose.
-Autenticação no DockerHub
+4. Autenticação no DockerHub
+   Usa segredos do GitHub (DOCKERHUB_USERNAME e DOCKERHUB_PASSWORD) para login.
+   Esses segredos devem ser configurados no repositório do GitHub em Settings > Secrets and variables > Actions.
+   DOCKERHUB_USERNAME: Nome de usuário da conta no DockerHub.
+   DOCKERHUB_PASSWORD: Senha ou token de acesso do DockerHub.
 
-Usa segredos do GitHub (DOCKERHUB_USERNAME e DOCKERHUB_PASSWORD) para login.
-Esses segredos devem ser configurados no repositório do GitHub em Settings > Secrets and variables > Actions.
-DOCKERHUB_USERNAME: Nome de usuário da conta no DockerHub.
-DOCKERHUB_PASSWORD: Senha ou token de acesso do DockerHub.
-Construção da Imagem Docker
+5. Construção da Imagem Docker
+   Navega até 6 - CÓDIGO BACKEND/repositorio_tcc e executa docker build.
 
-Navega até 6 - CÓDIGO BACKEND/repositorio_tcc e executa docker build.
-Inicialização da Aplicação e Banco de Dados
+6. Inicialização da Aplicação e Banco de Dados
+   Usa docker-compose up -d para subir os containers.
 
-Usa docker-compose up -d para subir os containers.
-Aguarda a Disponibilidade do Banco de Dados
+7. Aguarda a Disponibilidade do Banco de Dados
+   Pausa a execução por 30 segundos para garantir que o banco esteja pronto.
 
-Pausa a execução por 30 segundos para garantir que o banco esteja pronto.
-Compilação do Projeto Java com Maven
+8. Compilação do Projeto Java com Maven
+   Usa um container Maven para compilar o código sem rodar os testes.
 
-Usa um container Maven para compilar o código sem rodar os testes.
-Build e Push das Imagens Docker
+9. Build e Push das Imagens Docker
+   Usa docker-compose build e docker-compose push para publicar as imagens.
 
-Usa docker-compose build e docker-compose push para publicar as imagens.
-Geração de Versão Aleatória para o Release
+10. Geração de Versão Aleatória para o Release
+    Gera uma versão aleatória para a release.
 
-Gera uma versão aleatória para a release.
-Cria um Release no GitHub
+11. Cria um Release no GitHub
+    Se a versão ainda não existe, cria um novo release.
 
-Se a versão ainda não existe, cria um novo release.
-Faz Upload do .jar para o Release
-
-Verifica a existência do .jar e faz o upload para o GitHub Release.
+12. Faz Upload do .jar para o Release
+    Verifica a existência do .jar e faz o upload para o GitHub Release.
